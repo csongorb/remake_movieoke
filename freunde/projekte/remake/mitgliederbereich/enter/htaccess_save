@@ -1,6 +1,0 @@
-# .htaccess-Datei fuer freundederaudiovisuellensozialisation/remake
-AuthType Basic
-AuthName "mitgliederbereich"
-AuthUserFile /home/ds8x7rsywf5c/webseiten/projekte/remake/mitgliederbereich/enter/usr/.htusers
-AuthPGAuthoritative Off
-require user remake wm WM presse
