@@ -26,3 +26,8 @@ a:active {
 #player {
 	visibility: hidden;
 }
+
+details {
+	text-align: center;
+	margin: 0;
+}
