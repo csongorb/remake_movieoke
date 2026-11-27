@@ -24,6 +24,14 @@ a:active {
 	color: #888888;
 }
 
+p {
+	text-align: center;
+}
+
+.hier {
+	color: #888888;
+}
+
 img {
 	max-width: 100%;
 	height: auto;
