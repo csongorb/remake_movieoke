@@ -58,14 +58,51 @@ body.liste {
 .karte {
 	flex: 0 0 100%;
 	scroll-snap-align: center;
+	position: relative;
+	text-align: center;
+}
+
+/* the link covers the whole card (full card is tappable) and gives the image
+   a definite-height containing block, so max-height percentages resolve */
+.karte a {
+	position: absolute;
+	inset: 0;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	text-align: center;
 }
 
 .karte img {
 	max-width: calc(100% - 1px);
 	max-height: min(calc(100% - 2em), 75vh);
 	width: auto;
+	height: auto;
+}
+
+/* fullscreen per tap, no JS: every image links to its own card id, so tapping
+   sets :target; while any card is targeted, the whole rail goes fullscreen
+   and swiping keeps working. "zurueck" (href="#") clears the target.
+   needs :has() (Safari 15.4+, Chrome 105+, Firefox 121+) */
+.zu {
+	display: none;
+	position: fixed;
+	top: 0.5em;
+	right: 0.8em;
+	z-index: 20;
+}
+
+body:has(.karte:target) .zu {
+	display: block;
+}
+
+body:has(.karte:target) .rail {
+	position: fixed;
+	inset: 0;
+	z-index: 10;
+	background: #000;
+}
+
+body:has(.karte:target) .karte img {
+	max-width: calc(100% - 1px);
+	max-height: calc(100% - 2em);
 }
