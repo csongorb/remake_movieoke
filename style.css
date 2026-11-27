@@ -100,11 +100,12 @@ body.liste {
 	-webkit-user-drag: none;
 }
 
-/* fullscreen per tap, no JS: every image links to its own card id, so tapping
-   sets :target; while any card is targeted, the whole rail goes fullscreen
-   and swiping keeps working. closing: "zurueck" or, in fullscreen, a tap on
-   any image (hidden .weg overlay link, href="#") clears the target.
-   needs :has() (Safari 15.4+, Chrome 105+, Firefox 121+) */
+/* fullscreen per tap: every image links to its own card id, so tapping sets
+   :target; while any card is targeted, the whole rail goes fullscreen and
+   swiping keeps working. the script in liste.html additionally requests the
+   real Fullscreen API (where supported). closing: "zurueck" or, in
+   fullscreen, a tap on any image (hidden .weg overlay link, href="#") clears
+   the target. needs :has() (Safari 15.4+, Chrome 105+, Firefox 121+) */
 .zu {
 	display: none;
 	position: fixed;

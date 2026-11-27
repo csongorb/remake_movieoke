@@ -189,14 +189,36 @@
 			window.addEventListener('pointerup', los);
 			window.addEventListener('pointercancel', los);
 			rail.addEventListener('dragstart', function (e) { e.preventDefault(); });
+			// echtes fullscreen ueber die Fullscreen API, zusaetzlich zum
+			// :target-fullscreen (iOS Safari kann nur video fullscreen --
+			// dort bleibt es beim CSS-fullscreen)
+			function fsAn() {
+				var el = document.documentElement;
+				var p = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen && el.webkitRequestFullscreen();
+				if (p && p.catch) p.catch(function () {});
+			}
+			function fsAus() {
+				if (document.fullscreenElement || document.webkitFullscreenElement) {
+					if (document.exitFullscreen) document.exitFullscreen();
+					else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+				}
+			}
 			// nach einem echten zug kein click abfeuern (kein fullscreen oeffnen)
 			rail.addEventListener('click', function (e) {
 				if (moved) {
 					moved = false;
 					e.preventDefault();
 					e.stopPropagation();
+					return;
 				}
+				var a = e.target.closest('a');
+				if (!a) return;
+				var href = a.getAttribute('href') || '';
+				if (href === '#') fsAus();
+				else if (href.charAt(0) === '#') fsAn();
 			}, true);
+			var zu = document.querySelector('.zu');
+			if (zu) zu.addEventListener('click', fsAus);
 		})();
 	</script>
 
