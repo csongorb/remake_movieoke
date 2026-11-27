@@ -24,12 +24,40 @@ a:active {
 	color: #888888;
 }
 
-details {
-	text-align: center;
-	margin: 0;
-}
-
 img {
 	max-width: 100%;
 	height: auto;
+}
+
+body.liste {
+	display: flex;
+	flex-direction: column;
+	height: 100vh;
+	height: 100dvh;
+	margin: 0;
+}
+
+.rail {
+	display: flex;
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	overscroll-behavior-x: contain;
+	-webkit-overflow-scrolling: touch;
+}
+
+.karte {
+	flex: 0 0 100%;
+	scroll-snap-align: center;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+}
+
+.karte img {
+	max-width: calc(100% - 1px);
+	max-height: min(calc(100% - 2em), 75vh);
+	width: auto;
 }
