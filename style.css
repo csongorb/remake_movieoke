@@ -53,11 +53,24 @@ body.liste {
 	scroll-snap-type: x mandatory;
 	overscroll-behavior-x: contain;
 	-webkit-overflow-scrolling: touch;
+	cursor: grab;
+	user-select: none;
+}
+
+/* while a mouse/pen drag is in progress (class set by the script in liste.html),
+   snap stays off -- including during the release smooth-scroll, so the re-snap
+   does not cancel it; the script removes the class once the rail has settled
+   on a snap point */
+.rail.ziehen {
+	scroll-snap-type: none;
+	cursor: grabbing;
 }
 
 .karte {
 	flex: 0 0 100%;
 	scroll-snap-align: center;
+	/* auch bei schnellen touch-flings nicht an einer karte vorbei schiessen */
+	scroll-snap-stop: always;
 	position: relative;
 	text-align: center;
 }
@@ -68,7 +81,7 @@ body.liste {
 	position: absolute;
 	inset: 0;
 	display: flex;
-	align-items: center;
+	align-items: flex-start;
 	justify-content: center;
 }
 
@@ -84,6 +97,7 @@ body.liste {
 	max-height: min(calc(100% - 2em), 75vh);
 	width: auto;
 	height: auto;
+	-webkit-user-drag: none;
 }
 
 /* fullscreen per tap, no JS: every image links to its own card id, so tapping
@@ -108,6 +122,11 @@ body:has(.karte:target) .rail {
 	inset: 0;
 	z-index: 10;
 	background: #000;
+}
+
+/* im fullscreen (karte ist :target) wieder vertikal zentrieren */
+body:has(.karte:target) .karte a {
+	align-items: center;
 }
 
 body:has(.karte:target) .karte img {

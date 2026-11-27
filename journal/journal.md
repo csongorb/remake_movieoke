@@ -1,3 +1,7 @@
+## 2026-11-27b: Noooooooo!
+
+Oh, no, javascript!
+
 ## 2026-11-27: Need to stop!
 
 Ok, I couldn't resist making some changes. 
